@@ -1,0 +1,33 @@
+body {
+  font: 16px/1.5 Helvetica, Arial, sans-serif;
+  max-width: 640px;
+  margin: auto;
+  padding: 20px;
+  color: #2b211c;
+  background: #fff;
+}
+
+h1, h2 { color: #6f4528; }
+
+input, button {
+  font: inherit;
+  padding: 8px;
+  margin: 4px 0;
+  box-sizing: border-box;
+}
+
+form input, form > button { display: block; width: 100%; }
+
+.days input { display: inline; width: auto; }
+
+button {
+  background: #8b5a36;
+  color: #fff;
+  border: 0;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+li { margin: 12px 0; }
+
+li button { margin-right: 8px; }

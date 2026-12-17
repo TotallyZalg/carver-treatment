@@ -264,6 +264,7 @@
             <div class="fields">
               <label>Full name<input id="who" required /></label>
               <label>Mobile number<input type="tel" id="mobile" required /></label>
+              <label>Email<input type="email" id="email" required></label>
               <label>Doctor<select id="pick" required></select></label>
               <label>Preferred date<input type="date" id="date" required /></label>
             </div>
@@ -330,6 +331,7 @@
       <div class="wrap row">
         <span><strong>Carver Treatment</strong><br />Sample address, Metro Manila</span>
         <span>This is a demo website. It is not a real hospital.</span>
+        <span><a href="doctor.html">Doctor login</a> | <a href="admin.html">Admin login</a></span>
       </div>
     </footer>
 
@@ -395,6 +397,7 @@
             doctor: docs[$("pick").value][4],
             patient: $("who").value,
             mobile: $("mobile").value,
+            email: $("email").value,
             date: $("date").value,
           }),
         });

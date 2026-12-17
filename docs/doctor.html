@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Doctor login</title>
+  <link rel="stylesheet" href="staff.css">
+</head>
+<body data-role="doctor">
+  <p id="msg"></p>
+
+  <form id="login">
+    <h1>Doctor login</h1>
+    <input id="email" type="email" placeholder="Email" required>
+    <input id="password" type="password" placeholder="Password" required>
+    <button>Log in</button>
+  </form>
+
+  <div id="app" hidden>
+    <button id="logout">Sign out</button>
+    <h1 id="hello"></h1>
+
+    <form id="change" hidden>
+      <p>Please replace your temporary password.</p>
+      <input id="newPassword" type="password" placeholder="New password (8+)" minlength="8" required>
+      <button>Save password</button>
+    </form>
+
+    <div id="work" hidden>
+      <h2>My schedule</h2>
+      <form id="schedule">
+        <p class="days" id="days"></p>
+        <input id="hours" placeholder="Hours, e.g. 9 AM - 12 NN" required>
+        <button>Save schedule</button>
+      </form>
+
+      <h2>Appointments</h2>
+      <ul id="appts"></ul>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script>
+    ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].forEach((day) => {
+      const label = document.createElement("label");
+      label.innerHTML = `<input type="checkbox" value="${day}"> ${day} `;
+      document.getElementById("days").append(label);
+    });
+
+    async function load() {
+      const me = await api("/api/doctor/me");
+      $("hello").textContent = me.name;
+      $("change").hidden = !me.mustChangePassword;
+      $("work").hidden = me.mustChangePassword;
+      $("hours").value = me.hours;
+      document.querySelectorAll("#days input").forEach((box) => {
+        box.checked = me.days.includes(box.value);
+      });
+
+      const list = await api("/api/doctor/appointments");
+      $("appts").replaceChildren();
+
+      list.forEach((a) => {
+        const li = el("li", `${a.date}: ${a.patient} (${a.status}) `, $("appts"));
+        el("br", "", li);
+        el("a", a.mobile, li).href = "tel:" + a.mobile;
+        el("span", ` | ${a.email}`, li);
+        el("br", "", li);
+
+        ["approved", "declined"].forEach((status) => {
+          const label = status === "approved" ? "Approve" : "Decline";
+          el("button", label, li).onclick = async () => {
+            await api("/api/doctor/appointments/" + a._id, "PUT", { status });
+            load();
+          };
+        });
+      });
+    }
+
+    document.getElementById("change").onsubmit = async (e) => {
+      e.preventDefault();
+      await api("/api/doctor/password", "PUT", { password: $("newPassword").value });
+      load();
+    };
+
+    document.getElementById("schedule").onsubmit = async (e) => {
+      e.preventDefault();
+      const days = [...document.querySelectorAll("#days input:checked")].map((b) => b.value);
+      await api("/api/doctor/schedule", "PUT", { days, hours: $("hours").value });
+      $("msg").textContent = "Schedule saved.";
+    };
+  </script>
+  <script src="staff.js"></script>
+</body>
+</html>
