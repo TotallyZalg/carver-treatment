@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Carver Treatment</title>
+<meta name="claude:search" content="A sample hospital homepage for Carver Treatment. Visitors can search doctor schedules by specialty and day and try a demo booking form. Clean, simple medical center website layout.">
+<style>
+:root{color-scheme:light;--bg:#fff;--soft:#f8f3ee;--text:#2b211c;--muted:#66574d;--line:#e6dad0;--brand:#6f4528;--gold:#8b5a36;--on:#fff;box-sizing:border-box;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 Helvetica,Arial,sans-serif}
+.wrap{max-width:1040px;margin:auto;padding:0 20px}
+a{color:var(--brand)}
+.top{background:var(--gold);color:var(--on);font-size:14px;padding:6px 0}
+header .wrap,.row{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
+header{border-bottom:3px solid var(--gold);padding:14px 0}
+.name{font-size:26px;font-weight:700;color:var(--brand)}
+nav{display:flex;flex-wrap:wrap;gap:20px}
+nav a{text-decoration:none;font-weight:600}
+.hero{background:var(--soft);padding:56px 0}
+h1{font-size:clamp(32px,6vw,50px);line-height:1.1;margin:0 0 12px;max-width:16ch}
+h2{margin:0 0 20px;font-size:28px}
+h3{margin:0;font-size:19px}
+p{color:var(--muted);margin:6px 0 16px;max-width:60ch}
+.btn{display:inline-block;border:2px solid var(--gold);background:var(--gold);color:var(--on);border-radius:6px;padding:10px 20px;font:600 16px inherit;font-family:inherit;text-decoration:none;cursor:pointer}
+.btn.alt{background:transparent;color:var(--brand)}
+section{padding:48px 0;scroll-margin-top:12px}
+select,input{width:100%;font:inherit;padding:10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--text)}
+label{display:block;font-weight:600;font-size:15px}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:16px}
+.doc{border-top:1px solid var(--line);padding:14px 0}
+.doc p{margin:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:28px}
+.grid>div{border-top:3px solid var(--gold);padding-top:12px}
+#book{background:var(--soft)}
+footer{border-top:1px solid var(--line);padding:32px 0;font-size:15px}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+</style>
+</head>
+<body>
+<div class="top"><div class="wrap">Emergency and appointments: (02) 0000-0000 (sample number)</div></div>
+<header><div class="wrap">
+  <span class="name">Carver Treatment</span>
+  <nav><a href="#schedules">Doctor schedules</a><a href="#services">Services</a><a href="#patients">Patient guide</a><a href="#contact">Contact</a></nav>
+  <a class="btn" href="#book">Book a doctor</a>
+</div></header>
+
+<div class="hero"><div class="wrap">
+  <h1>Care that starts with the right doctor</h1>
+  <p>Check who is available, pick a day, and request your visit in a few minutes.</p>
+  <a class="btn" href="#book">Book a doctor</a> <a class="btn alt" href="#schedules">View doctor schedules</a>
+</div></div>
+
+<main>
+<section id="schedules"><div class="wrap">
+  <h2>Doctor schedules</h2>
+  <div class="fields">
+    <label>Specialization<select id="spec"><option value="">All</option></select></label>
+    <label>Day<select id="day"><option value="">Any day</option><option>Mon</option><option>Tue</option><option>Wed</option><option>Thu</option><option>Fri</option><option>Sat</option></select></label>
+  </div>
+  <div id="list" aria-live="polite"></div>
+</div></section>
+
+<section id="book"><div class="wrap">
+  <h2>Book a doctor</h2>
+  <form id="form">
+    <div class="fields">
+      <label>Full name<input id="who" required></label>
+      <label>Mobile number<input type="tel" id="mobile" required></label>
+      <label>Doctor<select id="pick" required></select></label>
+      <label>Preferred date<input type="date" id="date" required></label>
+    </div>
+    <button class="btn">Request appointment</button>
+    <p id="msg" role="status"></p>
+  </form>
+</div></section>
+
+<section id="services"><div class="wrap">
+  <h2>Services</h2>
+  <div class="grid">
+    <div><h3>Emergency care</h3><p>Urgent treatment, open 24 hours.</p></div>
+    <div><h3>Heart center</h3><p>Check-ups, ECG, and heart care.</p></div>
+    <div><h3>Cancer care</h3><p>Screening, treatment, and support.</p></div>
+    <div><h3>Children’s health</h3><p>Well-baby visits and vaccines.</p></div>
+    <div><h3>Laboratory and imaging</h3><p>Blood tests, X-ray, and ultrasound.</p></div>
+    <div><h3>Surgery</h3><p>Planned and emergency operations.</p></div>
+  </div>
+</div></section>
+
+<section id="patients"><div class="wrap">
+  <h2>Patient guide</h2>
+  <div class="grid">
+    <div><h3>Before your visit</h3><p>Bring a valid ID, past results, and a list of your medicines.</p></div>
+    <div><h3>HMO and PhilHealth</h3><p>Ask the front desk to confirm your coverage before your visit.</p></div>
+    <div><h3>Visiting hours</h3><p>Daily, 10:00 AM to 8:00 PM.</p></div>
+  </div>
+</div></section>
+</main>
+
+<footer id="contact"><div class="wrap row">
+  <span><strong>Carver Treatment</strong><br>Sample address, Metro Manila</span>
+  <span>This is a demo website. It is not a real hospital.</span>
+</div></footer>
+
+<script>
+let docs=[];
+const esc=t=>String(t).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const $=id=>document.getElementById(id);
+async function load(){
+  docs=(await (await fetch("/api/doctors")).json()).map(d=>[esc(d.name),esc(d.specialty),d.days,esc(d.hours),d._id,d.name,d.specialty]);
+  [...new Set(docs.map(d=>d[6]))].forEach(x=>$("spec").add(new Option(x,esc(x))));
+  docs.forEach((d,i)=>$("pick").add(new Option(d[5]+" ("+d[6]+")",i)));
+  show();
+}
+function show(){
+  const found=docs.filter(d=>(!$("spec").value||d[1]===$("spec").value)&&(!$("day").value||d[2].includes($("day").value)));
+  $("list").innerHTML=found.map(d=>`<div class="doc row"><div><h3>${d[0]}</h3><p>${d[1]}. ${d[2].join(", ")}, ${d[3]}</p></div><button class="btn alt" data-i="${docs.indexOf(d)}">Book</button></div>`).join("")||"<p>No doctor matches. Try another day or specialization.</p>";
+}
+$("spec").onchange=$("day").onchange=show;
+$("list").onclick=e=>{const i=e.target.dataset.i;if(i!==undefined){$("pick").value=i;$("book").scrollIntoView()}};
+$("date").min=new Date().toLocaleDateString("en-CA");
+$("form").onsubmit=async e=>{
+  e.preventDefault();
+  const res=await fetch("/api/appointments",{method:"POST",headers:{"Content-Type":"application/json"},
+    body:JSON.stringify({doctor:docs[$("pick").value][4],patient:$("who").value,mobile:$("mobile").value,date:$("date").value})});
+  $("msg").textContent=res.ok?"Appointment request saved.":(await res.json()).error;
+};
+load();
+</script>
+</body>
+</html>

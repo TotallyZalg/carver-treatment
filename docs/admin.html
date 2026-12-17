@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Carver Treatment admin</title>
+    <style>
+      body {
+        font:
+          16px/1.5 Helvetica,
+          Arial,
+          sans-serif;
+        max-width: 640px;
+        margin: auto;
+        padding: 20px;
+        color: #2b211c;
+        background: #fff;
+      }
+
+      h1,
+      h2 {
+        color: #6f4528;
+      }
+
+      input,
+      button {
+        font: inherit;
+        padding: 8px;
+        margin: 4px 0;
+        width: 100%;
+        box-sizing: border-box;
+      }
+
+      button {
+        background: #8b5a36;
+        color: #fff;
+        border: 0;
+        border-radius: 6px;
+        cursor: pointer;
+      }
+
+      li {
+        margin: 8px 0;
+      }
+
+      li button {
+        width: auto;
+        margin-left: 8px;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Admin</h1>
+    <input id="key" type="password" placeholder="Admin key" />
+
+    <h2>Add a schedule</h2>
+    <form id="add">
+      <input id="name" placeholder="Doctor name" required />
+      <input id="specialty" placeholder="Specialization" required />
+      <input id="days" placeholder="Days, e.g. Mon,Wed,Fri" required />
+      <input id="hours" placeholder="Hours, e.g. 9 AM - 12 NN" required />
+      <button>Save</button>
+    </form>
+    <p id="msg"></p>
+
+    <h2>Doctors</h2>
+    <ul id="doctors"></ul>
+
+    <h2>Appointments</h2>
+    <button id="load">Show appointments</button>
+    <ul id="appts"></ul>
+
+    <script src="config.js"></script>
+    <script>
+      const $ = (id) => document.getElementById(id);
+
+      async function api(url, method = "GET", body) {
+        const res = await fetch(API_URL + url, {
+          method,
+          headers: { "Content-Type": "application/json", "x-admin-key": $("key").value },
+          body: body && JSON.stringify(body),
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          $("msg").textContent = data.error;
+          throw new Error(data.error);
+        }
+        $("msg").textContent = "";
+        return data;
+      }
+
+      function item(list, label) {
+        // textContent keeps typed text from running as code
+        const li = document.createElement("li");
+        li.textContent = label;
+        $(list).append(li);
+        return li;
+      }
+
+      async function show() {
+        const docs = await api("/api/doctors");
+        $("doctors").replaceChildren();
+        docs.forEach((d) => {
+          const b = document.createElement("button");
+          b.textContent = "Delete";
+          b.onclick = async () => {
+            await api("/api/doctors/" + d._id, "DELETE");
+            show();
+          };
+          item(
+            "doctors",
+            `${d.name}, ${d.specialty}, ${d.days.join(" ")}, ${d.hours}`,
+          ).append(b);
+        });
+      }
+
+      $("add").onsubmit = async (e) => {
+        e.preventDefault();
+        await api("/api/doctors", "POST", {
+          name: $("name").value,
+          specialty: $("specialty").value,
+          hours: $("hours").value,
+          days: $("days")
+            .value.split(",")
+            .map((s) => s.trim()),
+        });
+        e.target.reset();
+        show();
+      };
+      $("load").onclick = async () => {
+        const list = await api("/api/appointments");
+        $("appts").replaceChildren();
+        list.forEach((a) =>
+          item(
+            "appts",
+            `${a.date}: ${a.patient} (${a.mobile}) with ${a.doctor?.name || "removed doctor"}`,
+          ),
+        );
+      };
+      show();
+    </script>
+  </body>
+</html>
